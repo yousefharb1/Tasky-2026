@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F9FC"
+    android:padding="20dp">
+
+    <!-- عنوان التطبيق -->
+    <TextView
+        android:id="@+id/tvHomeAppTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="HomeCare"
+        android:textColor="#1F4E79"
+        android:textSize="27sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="18dp" />
+
+    <ImageView
+        android:id="@+id/ivHomeProfile"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:background="@drawable/bg_profile_circle"
+        android:scaleType="centerCrop"
+        android:clipToOutline="true"
+        android:src="@drawable/bg_profile_circle"
+        app:layout_constraintTop_toTopOf="@id/tvHomeAppTitle"
+        app:layout_constraintBottom_toBottomOf="@id/tvHomeAppTitle"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+
+    <!-- ترحيب -->
+    <TextView
+        android:id="@+id/tvHomeWelcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello, Mohammed 👋"
+        android:textColor="#222222"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginTop="34dp"
+        app:layout_constraintTop_toBottomOf="@id/tvHomeAppTitle"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- وصف -->
+    <TextView
+        android:id="@+id/tvHomeDescription"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Manage your home devices, warranties and maintenance easily."
+        android:textColor="#777777"
+        android:textSize="14sp"
+        android:layout_marginTop="7dp"
+        app:layout_constraintTop_toBottomOf="@id/tvHomeWelcome"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- عنوان الإحصائيات -->
+    <TextView
+        android:id="@+id/tvHomeStatisticsTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Overview"
+        android:textColor="#222222"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginTop="28dp"
+        app:layout_constraintTop_toBottomOf="@id/tvHomeDescription"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- بطاقة عدد الأجهزة -->
+    <LinearLayout
+        android:id="@+id/cardHomeTotalDevices"
+        android:layout_width="0dp"
+        android:layout_height="105dp"
+        android:background="@drawable/bg_home_card"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintTop_toBottomOf="@id/tvHomeStatisticsTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/cardHomeWarranty">
+
+        <TextView
+            android:id="@+id/tvHomeTotalNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textColor="#1F4E79"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvHomeTotalLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Total Devices"
+            android:textColor="#555555"
+            android:textSize="14sp"
+            android:layout_marginTop="4dp" />
+
+    </LinearLayout>
+
+    <!-- بطاقة الضمان -->
+    <LinearLayout
+        android:id="@+id/cardHomeWarranty"
+        android:layout_width="0dp"
+        android:layout_height="105dp"
+        android:background="@drawable/bg_home_card"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginStart="8dp"
+        app:layout_constraintTop_toBottomOf="@id/tvHomeStatisticsTitle"
+        app:layout_constraintStart_toEndOf="@id/cardHomeTotalDevices"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tvHomeWarrantyNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textColor="#C46A00"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvHomeWarrantyLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Warranty Expired"
+            android:textColor="#555555"
+            android:textSize="14sp"
+            android:layout_marginTop="4dp" />
+
+    </LinearLayout>
+
+    <!-- بطاقة تحتاج صيانة -->
+    <LinearLayout
+        android:id="@+id/cardHomeMaintenance"
+        android:layout_width="0dp"
+        android:layout_height="105dp"
+        android:background="@drawable/bg_home_card"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintTop_toBottomOf="@id/cardHomeTotalDevices"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/cardHomeWorking">
+
+        <TextView
+            android:id="@+id/tvHomeMaintenanceNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textColor="#B42318"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvHomeMaintenanceLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Needs Maintenance"
+            android:textColor="#555555"
+            android:textSize="14sp"
+            android:layout_marginTop="4dp" />
+
+    </LinearLayout>
+
+    <!-- بطاقة تعمل جيدًا -->
+    <LinearLayout
+        android:id="@+id/cardHomeWorking"
+        android:layout_width="0dp"
+        android:layout_height="105dp"
+        android:background="@drawable/bg_home_card"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginStart="8dp"
+        app:layout_constraintTop_toBottomOf="@id/cardHomeWarranty"
+        app:layout_constraintStart_toEndOf="@id/cardHomeMaintenance"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tvHomeWorkingNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textColor="#228B22"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvHomeWorkingLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Working Well"
+            android:textColor="#555555"
+            android:textSize="14sp"
+            android:layout_marginTop="4dp" />
+
+    </LinearLayout>
+
+    <!-- عنوان التصنيفات -->
+    <TextView
+        android:id="@+id/tvHomeCategoriesTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Device Categories"
+        android:textColor="#222222"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginTop="28dp"
+        app:layout_constraintTop_toBottomOf="@id/cardHomeMaintenance"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- تصنيف أجهزة المطبخ -->
+    <Button
+        android:id="@+id/btnHomeKitchen"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:text="Kitchen Devices"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="15sp"
+        android:background="@drawable/bg_button"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintTop_toBottomOf="@id/tvHomeCategoriesTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnHomeCooling" />
+
+    <!-- تصنيف أجهزة التبريد -->
+    <Button
+        android:id="@+id/btnHomeCooling"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:text="Cooling Devices"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="15sp"
+        android:background="@drawable/bg_button"
+        android:layout_marginTop="14dp"
+        android:layout_marginStart="8dp"
+        app:layout_constraintTop_toBottomOf="@id/tvHomeCategoriesTitle"
+        app:layout_constraintStart_toEndOf="@id/btnHomeKitchen"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- تصنيف أجهزة التنظيف -->
+    <Button
+        android:id="@+id/btnHomeCleaning"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:text="Cleaning Devices"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="15sp"
+        android:background="@drawable/bg_button"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintTop_toBottomOf="@id/btnHomeKitchen"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnHomeEntertainment" />
+
+    <!-- تصنيف أجهزة الترفيه -->
+    <Button
+        android:id="@+id/btnHomeEntertainment"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:text="Entertainment"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="15sp"
+        android:background="@drawable/bg_button"
+        android:layout_marginTop="14dp"
+        android:layout_marginStart="8dp"
+        app:layout_constraintTop_toBottomOf="@id/btnHomeCooling"
+        app:layout_constraintStart_toEndOf="@id/btnHomeCleaning"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- زر عرض كل الأجهزة -->
+    <Button
+        android:id="@+id/btnHomeViewAllDevices"
+        android:layout_width="0dp"
+        android:layout_height="54dp"
+        android:text="View All Devices"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:background="@drawable/bg_button"
+        android:layout_marginTop="25dp"
+        app:layout_constraintTop_toBottomOf="@id/btnHomeCleaning"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
